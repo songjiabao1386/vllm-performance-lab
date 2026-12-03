@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580" role="img" aria-label="Concurrency 32 | GPU phase durations">
+<style>text{font-family:Arial,Helvetica,sans-serif}*{shape-rendering:geometricPrecision}</style>
+<rect x="0.000" y="0" width="1100.000" height="580" rx="0" fill="#ffffff">
+</rect>
+<text x="32" y="43" font-size="28" fill="#172b4d" font-weight="700" text-anchor="start">Concurrency 32 | GPU phase durations</text>
+<text x="32" y="75" font-size="18" fill="#526581" font-weight="400" text-anchor="start">Perfetto SQL export / selected GPU annotation groups / average per marker</text>
+<text x="32" y="122" font-size="18" fill="#526581" font-weight="700" text-anchor="start">Phase marker</text>
+<text x="1047" y="122" font-size="18" fill="#526581" font-weight="700" text-anchor="end">Average (ms)</text>
+<text x="32" y="176" font-size="21" fill="#172b4d" font-weight="600" text-anchor="start">Prefill 1 / 512 tokens</text>
+<text x="32" y="200" font-size="17" fill="#526581" font-weight="400" text-anchor="start">1 marker(s)</text>
+<rect x="425.000" y="154" width="480.000" height="32" rx="3" fill="#f1f5f9">
+</rect>
+<rect x="425.000" y="154" width="180.573" height="32" rx="3" fill="#2563eb">
+<title>execute_context_1(512)_generation_0(0)</title>
+</rect>
+<text x="1047" y="178" font-size="21" fill="#172b4d" font-weight="700" text-anchor="end">26.333560</text>
+<text x="32" y="246" font-size="21" fill="#172b4d" font-weight="600" text-anchor="start">Mixed: prefill 1 / decode 1</text>
+<text x="32" y="270" font-size="17" fill="#526581" font-weight="400" text-anchor="start">1 marker(s)</text>
+<rect x="425.000" y="224" width="480.000" height="32" rx="3" fill="#f1f5f9">
+</rect>
+<rect x="425.000" y="224" width="201.069" height="32" rx="3" fill="#c46617">
+<title>execute_context_1(512)_generation_1(1)</title>
+</rect>
+<text x="1047" y="248" font-size="21" fill="#172b4d" font-weight="700" text-anchor="end">29.322603</text>
+<text x="32" y="316" font-size="21" fill="#172b4d" font-weight="600" text-anchor="start">Mixed: prefill 4 / decode 2</text>
+<text x="32" y="340" font-size="17" fill="#526581" font-weight="400" text-anchor="start">1 marker(s)</text>
+<rect x="425.000" y="294" width="480.000" height="32" rx="3" fill="#f1f5f9">
+</rect>
+<rect x="425.000" y="294" width="437.118" height="32" rx="3" fill="#c46617">
+<title>execute_context_4(2046)_generation_2(2)</title>
+</rect>
+<text x="1047" y="318" font-size="21" fill="#172b4d" font-weight="700" text-anchor="end">63.746432</text>
+<text x="32" y="386" font-size="21" fill="#172b4d" font-weight="600" text-anchor="start">Mixed: prefill 5 / decode 25</text>
+<text x="32" y="410" font-size="17" fill="#526581" font-weight="400" text-anchor="start">1 marker(s)</text>
+<rect x="425.000" y="364" width="480.000" height="32" rx="3" fill="#f1f5f9">
+</rect>
+<rect x="425.000" y="364" width="433.838" height="32" rx="3" fill="#c46617">
+<title>execute_context_5(2023)_generation_25(25)</title>
+</rect>
+<text x="1047" y="388" font-size="21" fill="#172b4d" font-weight="700" text-anchor="end">63.268018</text>
+<text x="32" y="456" font-size="21" fill="#172b4d" font-weight="600" text-anchor="start">Decode only / batch 32</text>
+<text x="32" y="480" font-size="17" fill="#526581" font-weight="400" text-anchor="start">6 marker(s)</text>
+<rect x="425.000" y="434" width="480.000" height="32" rx="3" fill="#f1f5f9">
+</rect>
+<rect x="425.000" y="434" width="43.405" height="32" rx="3" fill="#087f68">
+<title>execute_context_0(0)_generation_32(32)</title>
+</rect>
+<text x="1047" y="458" font-size="21" fill="#172b4d" font-weight="700" text-anchor="end">6.329867</text>
+<text x="32" y="548" font-size="17" fill="#526581" font-weight="400" text-anchor="start">GPU annotations only. CPU markers are excluded. These durations are not client TTFT or TPOT.</text>
+</svg>
