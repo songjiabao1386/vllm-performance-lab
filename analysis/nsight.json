@@ -1,0 +1,144 @@
+{
+  "counts": {
+    "CUPTI_ACTIVITY_KIND_KERNEL": 11444,
+    "CUPTI_ACTIVITY_KIND_MEMCPY": 1006,
+    "CUPTI_ACTIVITY_KIND_MEMSET": 56,
+    "CUPTI_ACTIVITY_KIND_RUNTIME": 2694
+  },
+  "units": "ns",
+  "metrics": {
+    "span": 235106719,
+    "active": 200913847,
+    "idle": 34192872,
+    "active_pct": 85.45644627025737
+  },
+  "top_gaps_ns": [
+    [
+      17868236,
+      410214313,
+      428082549
+    ],
+    [
+      2656006,
+      305153260,
+      307809266
+    ],
+    [
+      964534,
+      300362109,
+      301326643
+    ],
+    [
+      949206,
+      431399924,
+      432349130
+    ],
+    [
+      762777,
+      299596548,
+      300359325
+    ],
+    [
+      746969,
+      301697551,
+      302444520
+    ],
+    [
+      659321,
+      308199534,
+      308858855
+    ],
+    [
+      575002,
+      302590598,
+      303165600
+    ],
+    [
+      505659,
+      432600968,
+      433106627
+    ],
+    [
+      471964,
+      428978156,
+      429450120
+    ]
+  ],
+  "top_kernels": [
+    {
+      "name": "std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, (bool)0, (bool)1, (bool)1, (bool)0, (int)6, (bool)0, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<const __half>, cublasGemvTensorStridedBatched<const __half>, cublasGemvTensorStridedBatched<__half>, float>>(T13)",
+      "calls": 2552,
+      "total_ms": 105.94917
+    },
+    {
+      "name": "std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, (bool)0, (bool)1, (bool)1, (bool)0, (int)7, (bool)0, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<const __half>, cublasGemvTensorStridedBatched<const __half>, cublasGemvTensorStridedBatched<__half>, float>>(T13)",
+      "calls": 840,
+      "total_ms": 35.988058
+    },
+    {
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_256x128_32x3_tn_align8>(T1::Params)",
+      "calls": 56,
+      "total_ms": 18.309671
+    },
+    {
+      "name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8>(T1::Params)",
+      "calls": 56,
+      "total_ms": 9.61024
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (bool)0, (bool)0, cutlass::half_t, Flash_kernel_traits<(int)128, (int)64, (int)128, (int)4, cutlass::half_t>>, (int)4, (int)5, (bool)1>(flash::Flash_fwd_params)",
+      "calls": 840,
+      "total_ms": 5.84903
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (bool)0, (bool)0, cutlass::half_t, Flash_kernel_traits<(int)128, (int)64, (int)128, (int)4, cutlass::half_t>>, (bool)0, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0, (bool)1, (bool)0>(flash::Flash_fwd_params)",
+      "calls": 840,
+      "total_ms": 5.657836
+    },
+    {
+      "name": "ampere_fp16_s16816gemm_fp16_128x128_ldg8_relu_f2f_stages_64x3_tn",
+      "calls": 56,
+      "total_ms": 2.469738
+    },
+    {
+      "name": "ampere_fp16_s16816gemm_fp16_128x128_ldg8_f2f_stages_64x3_tn",
+      "calls": 56,
+      "total_ms": 2.430982
+    },
+    {
+      "name": "void at::native::<unnamed>::cunn_SoftMaxForward<(int)4, float, float, float, at::native::<unnamed>::SoftMaxForwardEpilogue>(T4 *, const T2 *, int)",
+      "calls": 32,
+      "total_ms": 1.635055
+    },
+    {
+      "name": "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (bool)0, (bool)0, cutlass::half_t, Flash_kernel_traits<(int)128, (int)64, (int)128, (int)4, cutlass::half_t>>, (bool)1, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0>(flash::Flash_fwd_params)",
+      "calls": 56,
+      "total_ms": 1.531568
+    },
+    {
+      "name": "triton_red_fused_fused_add_rms_norm_2",
+      "calls": 896,
+      "total_ms": 1.505165
+    },
+    {
+      "name": "void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(const T1 *, const T1 *, T2 *, T2 *, const long *, long, long, long, long, long, int, int, int, const float *, const float *, int)",
+      "calls": 896,
+      "total_ms": 1.479309
+    },
+    {
+      "name": "triton_poi_fused_mul_silu_slice_1",
+      "calls": 896,
+      "total_ms": 1.370415
+    },
+    {
+      "name": "triton_red_fused_fused_add_rms_norm_0",
+      "calls": 896,
+      "total_ms": 1.355892
+    },
+    {
+      "name": "triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_4",
+      "calls": 864,
+      "total_ms": 1.150451
+    }
+  ]
+}

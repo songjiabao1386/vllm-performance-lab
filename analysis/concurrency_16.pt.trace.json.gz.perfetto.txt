@@ -1,0 +1,50 @@
+| category | events | sum_ms |
+|---|---|---|
+| cpu_op | 20448 | 446.655 |
+| kernel | 16374 | 694.422 |
+| cuda_runtime | 5204 | 343.996 |
+| cuda_driver | 1890 | 14.7 |
+| gpu_memset | 448 | 0.33 |
+| gpu_memcpy | 192 | 0.161 |
+| user_annotation | 44 | 372.038 |
+| gpu_user_annotation | 40 | 704.367 |
+| overhead | 3 | 7.242 |
+| Trace | 1 | 909.76 |
+
+(10 rows)
+
+| name | calls | total_ms |
+|---|---|---|
+| void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_256x128_32x3_tn_align8>(cutlass_80_tensorop_f16_s16816gemm_relu_f16_256x128_32x3_tn_align8::Params) | 448 | 283.277 |
+| void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8::Params) | 3368 | 128.264 |
+| ampere_fp16_s16816gemm_fp16_256x128_ldg8_f2f_stages_32x3_tn | 224 | 127.276 |
+| triton_poi_fused_mul_silu_slice_1 | 1120 | 32.841 |
+| ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_tn | 224 | 21.736 |
+| void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params) | 280 | 21.237 |
+| void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_128x1_tn_align8::Params) | 30 | 20.786 |
+| void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, false, false, false, false, true, false, true, false>(flash::Flash_fwd_params) | 840 | 14.113 |
+| void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8>(cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8::Params) | 56 | 9.303 |
+| ampere_fp16_s1688gemm_fp16_128x128_ldg8_relu_f2f_stages_32x1_tn | 56 | 6.801 |
+| triton_red_fused_fused_add_rms_norm_2 | 1120 | 4.43 |
+| triton_red_fused_fused_add_rms_norm_0 | 1120 | 3.067 |
+
+(12 rows)
+
+| name | calls | avg_ms |
+|---|---|---|
+| execute_context_0(0)_generation_12(12) | 2 | 4.99557 |
+| execute_context_0(0)_generation_15(15) | 2 | 5.054292 |
+| execute_context_0(0)_generation_16(16) | 22 | 5.530642 |
+| execute_context_0(0)_generation_4(4) | 2 | 4.851183 |
+| execute_context_0(0)_generation_8(8) | 2 | 4.897007 |
+| execute_context_1(512)_generation_0(0) | 2 | 26.362731 |
+| execute_context_4(1549)_generation_12(12) | 2 | 51.507199 |
+| execute_context_4(2047)_generation_1(1) | 2 | 66.714583 |
+| execute_context_5(2040)_generation_8(8) | 2 | 63.676832 |
+| execute_context_5(2044)_generation_4(4) | 2 | 63.28714 |
+
+(10 rows)
+
+| name | severity | value |
+|---|---|---|
+| slice_spill_overlapping_complete_event | error | 170 |

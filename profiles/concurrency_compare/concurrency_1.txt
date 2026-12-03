@@ -1,0 +1,107 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                   execute_context_0(0)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us        2.277s        73.49%        2.277s       4.743ms           480  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us        1.688s        54.49%        1.688s      41.346us         40832  
+                 execute_context_1(512)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us     787.261ms        25.41%     787.261ms      24.602ms            32  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us     571.942ms        18.46%     571.942ms      42.555us         13440  
+                                               aten::mm         0.72%      21.686ms         0.93%      27.957ms      54.604us     341.950ms        11.04%     341.950ms     667.871us           512  
+void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816...         0.00%       0.000us         0.00%       0.000us       0.000us     273.813ms         8.84%     273.813ms     305.594us           896  
+void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816...         0.00%       0.000us         0.00%       0.000us       0.000us     143.113ms         4.62%     143.113ms     159.724us           896  
+void flash::flash_fwd_splitkv_combine_kernel<Flash_f...         0.00%       0.000us         0.00%       0.000us       0.000us      87.131ms         2.81%      87.131ms       6.483us         13440  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us      84.076ms         2.71%      84.076ms       6.256us         13440  
+ampere_fp16_s16816gemm_fp16_128x128_ldg8_relu_f2f_st...         0.00%       0.000us         0.00%       0.000us       0.000us      36.820ms         1.19%      36.820ms      41.094us           896  
+ampere_fp16_s16816gemm_fp16_128x128_ldg8_f2f_stages_...         0.00%       0.000us         0.00%       0.000us       0.000us      36.592ms         1.18%      36.592ms      40.840us           896  
+                                _vllm_fa2_C::varlen_fwd         1.43%      42.872ms         3.24%      97.199ms     108.480us      22.975ms         0.74%      22.975ms      25.642us           896  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us      22.975ms         0.74%      22.975ms      25.642us           896  
+                  triton_red_fused_fused_add_rms_norm_2         0.00%       0.000us         0.00%       0.000us       0.000us      22.388ms         0.72%      22.388ms       1.562us         14336  
+void vllm::reshape_and_cache_flash_kernel<unsigned s...         0.00%       0.000us         0.00%       0.000us       0.000us      22.037ms         0.71%      22.037ms       1.537us         14336  
+                      triton_poi_fused_mul_silu_slice_1         0.00%       0.000us         0.00%       0.000us       0.000us      21.093ms         0.68%      21.093ms       1.471us         14336  
+                  triton_red_fused_fused_add_rms_norm_0         0.00%       0.000us         0.00%       0.000us       0.000us      20.273ms         0.65%      20.273ms       1.414us         14336  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us      17.022ms         0.55%      17.022ms       1.231us         13824  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us      16.251ms         0.52%      16.251ms       1.176us         13824  
+                                          memcpy32_post         0.00%       0.000us         0.00%       0.000us       0.000us      11.407ms         0.37%      11.407ms       0.819us         13920  
+                                  _gumbel_sample_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       3.658ms         0.12%       3.658ms       7.144us           512  
+                                            aten::index         1.30%      39.141ms         2.27%      68.131ms      44.356us       3.541ms         0.11%       3.541ms       2.306us          1536  
+                  _C_cache_ops::reshape_and_cache_flash         0.67%      20.126ms         1.23%      36.821ms      41.095us       2.732ms         0.09%       2.732ms       3.049us           896  
+                                            aten::copy_         0.92%      27.628ms         1.85%      55.685ms      17.402us       1.923ms         0.06%       1.923ms       0.601us          3200  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.522ms         0.05%       1.522ms       2.973us           512  
+                                           aten::argmax         0.45%      13.483ms         0.60%      17.963ms      35.085us       1.461ms         0.05%       1.461ms       2.854us           512  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us       1.461ms         0.05%       1.461ms       2.854us           512  
+                                            aten::fill_         0.60%      17.980ms         1.19%      35.840ms      14.000us       1.324ms         0.04%       1.324ms       0.517us          2560  
+                            _gather_block_tables_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.308ms         0.04%       1.308ms       2.554us           512  
+                                    _post_update_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.266ms         0.04%       1.266ms       2.473us           512  
+               _combine_sampled_and_draft_tokens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.213ms         0.04%       1.213ms       2.369us           512  
+                   _get_num_sampled_and_rejected_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.209ms         0.04%       1.209ms       2.362us           512  
+         triton_red_fused__to_copy_embedding_rms_norm_0         0.00%       0.000us         0.00%       0.000us       0.000us       1.096ms         0.04%       1.096ms       2.140us           512  
+                          _compute_slot_mappings_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.037ms         0.03%       1.037ms       2.025us           512  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.014ms         0.03%       1.014ms       1.980us           512  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.005ms         0.03%       1.005ms       1.964us           512  
+                         Memcpy DtoH (Device -> Pinned)         0.00%       0.000us         0.00%       0.000us       0.000us     992.107us         0.03%     992.107us       0.969us          1024  
+                         Memcpy HtoD (Pinned -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us     930.519us         0.03%     930.519us       0.808us          1152  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     861.192us         0.03%     861.192us       0.841us          1024  
+                                           aten::gather         0.34%      10.208ms         0.50%      15.070ms      29.433us     815.445us         0.03%     815.445us       1.593us           512  
+void at::native::_scatter_gather_elementwise_kernel<...         0.00%       0.000us         0.00%       0.000us       0.000us     815.445us         0.03%     815.445us       1.593us           512  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us     799.262us         0.03%     799.262us       1.561us           512  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us     792.832us         0.03%     792.832us       1.549us           512  
+                           _prepare_pos_seq_lens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     564.751us         0.02%     564.751us       1.103us           512  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     462.349us         0.01%     462.349us       0.903us           512  
+                                           aten::arange         0.30%       9.023ms         1.29%      38.774ms      37.865us     432.066us         0.01%     864.132us       0.844us          1024  
+void (anonymous namespace)::elementwise_kernel_with_...         0.00%       0.000us         0.00%       0.000us       0.000us     432.066us         0.01%     432.066us       0.844us           512  
+                                    _apply_write_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     382.423us         0.01%     382.423us       2.390us           160  
+                                       Memset (Unknown)         0.00%       0.000us         0.00%       0.000us       0.000us     299.650us         0.01%     299.650us       0.334us           896  
+                         _prepare_prefill_inputs_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      98.466us         0.00%      98.466us       3.077us            32  
+                 execute_context_1(512)_generation_0(0)         7.06%     211.930ms        25.68%     771.301ms      24.103ms       0.000us         0.00%      25.839ms     807.472us            32  
+                                            aten::slice         2.58%      77.448ms         3.33%      99.856ms       4.477us       0.000us         0.00%       0.000us       0.000us         22304  
+                                       aten::as_strided         1.13%      33.789ms         1.13%      33.789ms       1.094us       0.000us         0.00%       0.000us       0.000us         30880  
+                                            aten::empty         2.09%      62.768ms         2.43%      72.857ms       9.814us       0.000us         0.00%       0.000us       0.000us          7424  
+                                Activity Buffer Request         1.11%      33.221ms         1.11%      33.221ms       2.768ms       0.000us         0.00%       0.000us       0.000us            12  
+                                         cudaEventQuery         0.23%       7.048ms         0.23%       7.048ms       1.787us       0.000us         0.00%       0.000us       0.000us          3945  
+                                               aten::to         0.17%       5.138ms         2.31%      69.237ms      20.804us       0.000us         0.00%       1.429ms       0.429us          3328  
+                                       aten::lift_fresh         0.03%     991.318us         0.03%     991.318us       0.369us       0.000us         0.00%       0.000us       0.000us          2688  
+                                          aten::detach_         0.00%      89.211us         0.00%      89.211us       0.697us       0.000us         0.00%       0.000us       0.000us           128  
+                                         aten::_to_copy         0.31%       9.407ms         2.13%      64.100ms      38.521us       0.000us         0.00%       1.429ms       0.859us          1664  
+                                    aten::empty_strided         1.00%      29.899ms         1.07%      32.027ms      10.425us       0.000us         0.00%       0.000us       0.000us          3072  
+                                  cudaStreamIsCapturing         0.15%       4.524ms         0.15%       4.524ms       0.768us       0.000us         0.00%       0.000us       0.000us          5888  
+                                        cudaMemcpyAsync         0.86%      25.976ms         0.86%      25.976ms      11.938us       0.000us         0.00%       0.000us       0.000us          2176  
+                               cudaEventRecordWithFlags         0.25%       7.646ms         0.25%       7.646ms       2.389us       0.000us         0.00%       0.000us       0.000us          3200  
+                                       cuLaunchKernelEx         1.32%      39.509ms         1.32%      39.509ms      10.463us       0.000us         0.00%       0.000us       0.000us          3776  
+                                       cudaLaunchKernel         3.20%      95.972ms         3.20%      95.972ms      13.885us       0.000us         0.00%       0.000us       0.000us          6912  
+                                        aten::is_pinned         0.22%       6.595ms         0.34%      10.320ms      10.078us       0.000us         0.00%       0.000us       0.000us          1024  
+                               cudaPointerGetAttributes         0.12%       3.724ms         0.12%       3.724ms       3.637us       0.000us         0.00%       0.000us       0.000us          1024  
+                                          aten::resize_         0.10%       3.089ms         0.10%       3.089ms       6.033us       0.000us         0.00%       0.000us       0.000us           512  
+                                            aten::zeros         0.09%       2.804ms         0.56%      16.964ms      33.132us       0.000us         0.00%     423.730us       0.828us           512  
+                                            aten::zero_         0.08%       2.285ms         0.35%      10.402ms      20.316us       0.000us         0.00%     423.730us       0.828us           512  
+                                           aten::unbind         0.09%       2.559ms         0.16%       4.906ms       9.583us       0.000us         0.00%       0.000us       0.000us           512  
+                                           aten::select         0.13%       3.939ms         0.16%       4.735ms       4.624us       0.000us         0.00%       0.000us       0.000us          1024  
+                                              aten::max         0.14%       4.258ms         0.23%       7.007ms      13.686us       0.000us         0.00%       0.000us       0.000us           512  
+                                             aten::item         0.04%       1.256ms         0.05%       1.561ms       3.050us       0.000us         0.00%       0.000us       0.000us           512  
+                              aten::_local_scalar_dense         0.01%     305.407us         0.01%     305.407us       0.596us       0.000us         0.00%       0.000us       0.000us           512  
+                                      Pregraph bytecode         0.18%       5.476ms         0.18%       5.476ms     171.140us       0.000us         0.00%       0.000us       0.000us            32  
+                                        cudaGraphLaunch         8.88%     266.728ms         9.71%     291.610ms     207.109us       0.000us         0.00%       0.000us       0.000us          1408  
+                          vllm::unified_kv_cache_update         2.05%      61.494ms         4.75%     142.716ms     159.281us       0.000us         0.00%       2.732ms       3.049us           896  
+                                        aten::transpose         0.46%      13.916ms         0.61%      18.190ms       7.895us       0.000us         0.00%       0.000us       0.000us          2304  
+                                            aten::split         0.46%      13.923ms         1.44%      43.328ms      24.179us       0.000us         0.00%       0.000us       0.000us          1792  
+                                           aten::narrow         0.44%      13.170ms         0.98%      29.405ms       8.205us       0.000us         0.00%       0.000us       0.000us          3584  
+                                        aten::new_empty         0.47%      14.180ms         1.82%      54.703ms      12.951us       0.000us         0.00%       0.000us       0.000us          4224  
+                    vllm::unified_attention_with_output         5.19%     155.803ms        10.64%     319.505ms     356.590us       0.000us         0.00%      22.975ms      25.642us           896  
+                                           aten::expand         0.43%      12.779ms         0.51%      15.314ms       5.697us       0.000us         0.00%       0.000us       0.000us          2688  
+                                       aten::empty_like         0.16%       4.664ms         0.73%      21.824ms      15.500us       0.000us         0.00%       0.000us       0.000us          1408  
+                                 cudaDeviceGetAttribute         0.06%       1.780ms         0.06%       1.780ms       0.993us       0.000us         0.00%       0.000us       0.000us          1792  
+                                   cudaFuncSetAttribute         0.17%       5.169ms         0.17%       5.169ms       5.769us       0.000us         0.00%       0.000us       0.000us           896  
+                                          aten::reshape         0.09%       2.770ms         0.14%       4.292ms       2.794us       0.000us         0.00%       0.000us       0.000us          1536  
+                                             aten::view         0.09%       2.789ms         0.09%       2.789ms       1.090us       0.000us         0.00%       0.000us       0.000us          2560  
+                                           aten::linear         0.08%       2.527ms         1.21%      36.272ms      70.844us       0.000us         0.00%     341.950ms     667.871us           512  
+                                                aten::t         0.08%       2.346ms         0.15%       4.359ms       8.514us       0.000us         0.00%       0.000us       0.000us           512  
+                                           aten::matmul         0.05%       1.428ms         0.98%      29.386ms      57.394us       0.000us         0.00%     341.950ms     667.871us           512  
+                                            aten::alias         0.03%     776.030us         0.03%     776.030us       1.516us       0.000us         0.00%       0.000us       0.000us           512  
+                                           aten::detach         0.06%       1.912ms         0.06%       1.912ms       1.245us       0.000us         0.00%       0.000us       0.000us          1536  
+                                     aten::resolve_conj         0.02%     501.233us         0.02%     501.233us       0.326us       0.000us         0.00%       0.000us       0.000us          1536  
+                                      aten::resolve_neg         0.01%     303.600us         0.01%     303.600us       0.198us       0.000us         0.00%       0.000us       0.000us          1536  
+                                         aten::new_ones         0.08%       2.388ms         0.49%      14.652ms      28.617us       0.000us         0.00%     437.462us       0.854us           512  
+                                    cudaStreamWaitEvent         0.04%       1.174ms         0.04%       1.174ms       2.293us       0.000us         0.00%       0.000us       0.000us           512  
+                   execute_context_0(0)_generation_1(1)        16.08%     482.981ms        31.31%     940.226ms       1.959ms       0.000us         0.00%       2.117ms       4.410us           480  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 3.003s
+Self CUDA time total: 3.098s
+

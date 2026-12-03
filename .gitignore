@@ -1,0 +1,23 @@
+# Rebuildable environments and downloaded tooling
+.venv/
+venvs/
+__pycache__/
+*.pyc
+trace_processor
+trace_processor_shell.exe
+# Keep large experiment inputs locally
+models/
+*.safetensors
+*.bin
+*.nsys-rep
+*.qdstrm
+*.sqlite
+*.pt.trace.json
+*.pt.trace.json.gz
+analysis/nsight_perfetto.json
+# Full instance logs and local credentials
+logs/
+*.perfetto.stderr.txt
+.env
+.env.*
+!.env.example

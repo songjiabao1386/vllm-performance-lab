@@ -1,0 +1,40 @@
+| category | events | sum_ms |
+|---|---|---|
+| kernel | 194464 | 3096.172 |
+| cpu_op | 117856 | 1571.381 |
+| cuda_runtime | 28266 | 1474.406 |
+| cuda_driver | 3776 | 39.509 |
+| gpu_memcpy | 2176 | 1.923 |
+| gpu_memset | 896 | 0.3 |
+| user_annotation | 576 | 1733.672 |
+| gpu_user_annotation | 512 | 3064.137 |
+| overhead | 24 | 39.851 |
+| Trace | 1 | 3992.869 |
+
+(10 rows)
+
+| name | calls | total_ms |
+|---|---|---|
+| std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>) | 40832 | 1688.24 |
+| std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>) | 13440 | 571.942 |
+| void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_256x128_32x3_tn_align8>(cutlass_80_tensorop_f16_s16816gemm_relu_f16_256x128_32x3_tn_align8::Params) | 896 | 273.813 |
+| void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8>(cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8::Params) | 896 | 143.113 |
+| void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, 4, 5, true>(flash::Flash_fwd_params) | 13440 | 87.131 |
+| void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, false, false, false, false, true, false, true, false>(flash::Flash_fwd_params) | 13440 | 84.076 |
+| ampere_fp16_s16816gemm_fp16_128x128_ldg8_relu_f2f_stages_64x3_tn | 896 | 36.82 |
+| ampere_fp16_s16816gemm_fp16_128x128_ldg8_f2f_stages_64x3_tn | 896 | 36.592 |
+| void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::half_t> >, true, false, false, false, true, false, false, false>(flash::Flash_fwd_params) | 896 | 22.975 |
+| triton_red_fused_fused_add_rms_norm_2 | 14336 | 22.388 |
+| void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int) | 14336 | 22.037 |
+| triton_poi_fused_mul_silu_slice_1 | 14336 | 21.093 |
+
+(12 rows)
+
+| name | calls | avg_ms |
+|---|---|---|
+| execute_context_0(0)_generation_1(1) | 480 | 4.743492 |
+| execute_context_1(512)_generation_0(0) | 32 | 24.601896 |
+
+| name | severity | value |
+|---|---|---|
+| slice_spill_overlapping_complete_event | error | 896 |

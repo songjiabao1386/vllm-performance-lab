@@ -1,0 +1,80 @@
+Generating SQLite file profiles/nsight/vllm_serving.1.sqlite from profiles/nsight/vllm_serving.1.nsys-rep
+Processing [profiles/nsight/vllm_serving.1.sqlite] with [/opt/nvidia/nsight-systems-cli/2026.6.1/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     53.0        105949170       2552   41516.1   11680.0      8320    689945      77950.2  std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, (b…
+     18.0         35988058        840   42842.9   42847.0     20992     45376       1127.6  std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, (b…
+      9.2         18309671         56  326958.4  326860.5    326332    328124        428.9  void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_256x128_32x3_tn_align8>(T1::Param…
+      4.8          9610240         56  171611.4  171582.0    170558    172798        499.6  void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8>(T1::Param…
+      2.9          5849030        840    6963.1    6944.0      6880      7872         88.9  void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (…
+      2.8          5657836        840    6735.5    6720.0      6656      7487         67.2  void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (…
+      1.2          2469738         56   44102.5   44016.0     43552     45120        328.5  ampere_fp16_s16816gemm_fp16_128x128_ldg8_relu_f2f_stages_64x3_tn                                    
+      1.2          2430982         56   43410.4   43359.5     43007     44671        305.3  ampere_fp16_s16816gemm_fp16_128x128_ldg8_f2f_stages_64x3_tn                                         
+      0.8          1635055         32   51095.5   51103.0     50496     51680        283.4  void at::native::<unnamed>::cunn_SoftMaxForward<(int)4, float, float, float, at::native::<unnamed>:…
+      0.8          1531568         56   27349.4   27360.0     26879     27743        185.2  void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<(int)128, (int)64, (int)128, (int)4, (…
+      0.8          1505165        896    1679.9    1504.0      1471      4448        671.2  triton_red_fused_fused_add_rms_norm_2                                                               
+      0.7          1479309        896    1651.0    1536.0      1503      3584        424.9  void vllm::reshape_and_cache_flash_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType…
+      0.7          1370415        896    1529.5    1056.0      1023      9248       1832.1  triton_poi_fused_mul_silu_slice_1                                                                   
+      0.7          1355892        896    1513.3    1376.0      1344      3744        508.3  triton_red_fused_fused_add_rms_norm_0                                                               
+      0.6          1150451        864    1331.5    1248.0      1216      2560        307.2  triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_4               
+      0.5          1089327        864    1260.8    1248.0      1215      2048         69.9  triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_3               
+      0.3           627901         32   19621.9   19616.0     19232     20448        257.9  void flashinfer::sampling::RadixTopKMaskLogitsKernel_MultiCTA<(unsigned int)1024, (unsigned int)4, …
+      0.3           592698         32   18521.8   13488.0     11840     35103       8578.9  void flashinfer::sampling::TopPSamplingFromProbKernel<(unsigned int)1024, (cub::_V_300600_SM_890::B…
+      0.1           248671         96    2590.3    2816.0      2080      2976        334.7  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      0.1           120960         32    3780.0    3520.0      3424      4928        506.8  _temperature_kernel                                                                                 
+      0.1           102175         32    3193.0    3168.0      3136      3456         67.4  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      0.0            86720         32    2710.0    2656.0      2528      2976        141.4  _gather_block_tables_kernel                                                                         
+      0.0            84416         32    2638.0    2624.0      2368      3008        135.7  _post_update_kernel                                                                                 
+      0.0            79104         32    2472.0    2464.0      2240      2624         65.5  _combine_sampled_and_draft_tokens_kernel                                                            
+      0.0            78303         32    2447.0    2432.0      2368      2752         69.9  _get_num_sampled_and_rejected_kernel                                                                
+      0.0            71070         32    2220.9    2208.0      2207      2368         36.2  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIterator…
+      0.0            70014         32    2187.9    2176.0      2143      2496         76.2  _compute_slot_mappings_kernel                                                                       
+      0.0            69022         32    2156.9    2016.0      1984      4415        535.6  triton_red_fused__to_copy_embedding_rms_norm_0                                                      
+      0.0            67712         32    2116.0    2112.0      2080      2304         47.2  void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void …
+      0.0            58080         64     907.5     896.0       864       928         17.5  void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<cha…
+      0.0            53952         32    1686.0    1680.0      1376      1856        108.0  triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_1               
+      0.0            53568         32    1674.0    1632.0      1280      2528        239.3  triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2               
+      0.0            44096         32    1378.0    1344.0      1344      1600         68.5  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIterator…
+      0.0            37952         32    1186.0    1184.0      1184      1216          7.9  _prepare_pos_seq_lens_kernel                                                                        
+      0.0            31264         32     977.0     976.0       960      1024         18.1  void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<bool>, std::array<ch…
+      0.0            28799         32     900.0     896.0       864       928         13.4  void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &,…
+      0.0            25760         10    2576.0    2464.0      2272      3424        378.1  _apply_write_kernel                                                                                 
+      0.0             6304          2    3152.0    3152.0      3136      3168         22.6  _prepare_prefill_inputs_kernel                                                                      
+
+Processing [profiles/nsight/vllm_serving.1.sqlite] with [/opt/nvidia/nsight-systems-cli/2026.6.1/target-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)            Name          
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  ------------------------
+     57.7         70198943         32  2193717.0  2234485.5      5306   5007304     944339.2  cudaEventSynchronize    
+     18.1         22041385         88   250470.3    69720.0     43333    846068     259111.6  cudaGraphLaunch         
+     12.8         15607806        136   114763.3    13056.0      4930  13911654    1191848.9  cudaMemcpyAsync         
+      6.6          7981530        592    13482.3    11880.5      7012     38164       5690.1  cudaLaunchKernel        
+      2.4          2865450        236    12141.7    10223.5      7018     84239       7140.3  cuLaunchKernelEx        
+      0.6           730607        200     3653.0     3533.0       926     20168       1933.3  cudaEventRecordWithFlags
+      0.5           555611        246     2258.6     1405.5       843     14440       1708.8  cudaEventQuery          
+      0.3           321632          9    35736.9    24876.0      9128    124047      34734.3  cudaHostAlloc           
+      0.2           284785        369      771.8      535.0       357      8947        632.0  cudaStreamIsCapturing   
+      0.2           267891          1   267891.0   267891.0    267891    267891          0.0  cudaMalloc              
+      0.2           266198        528      504.2      461.0       219      1491        211.6  cuKernelGetName         
+      0.1           150011         64     2343.9     2338.5      1395      4344        790.0  cudaEventCreateWithFlags
+      0.1           114719         64     1792.5     1743.5      1230      4767        650.9  cudaEventDestroy        
+      0.1           112344         32     3510.8     3142.0      2941      6281        885.6  cudaStreamWaitEvent     
+      0.1            81817         96      852.3      782.0       376      1938        399.3  cudaStreamGetCaptureInfo
+      0.0            18844          1    18844.0    18844.0     18844     18844          0.0  cuProfilerStart         
+
+Processing [profiles/nsight/vllm_serving.1.sqlite] with [/opt/nvidia/nsight-systems-cli/2026.6.1/target-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)            Operation           
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ------------------------------
+     82.9           765912    870     880.4     864.0       832       960         19.5  [CUDA memcpy Device-to-Device]
+      6.7            62176     72     863.6     800.0       288      1696        324.1  [CUDA memcpy Host-to-Device]  
+      6.5            60223     64     941.0     864.0       416      1824        239.3  [CUDA memcpy Device-to-Host]  
+      3.9            35712     56     637.7     736.0       320      1408        212.7  [CUDA memset]                 
+
