@@ -1,0 +1,28 @@
+{
+  "source": "Direct browser screenshots of the actual Perfetto UI; no redrawn event graphics",
+  "perfetto_version": "v59.1-491832c0d",
+  "trace_file": "profiles/concurrency_compare/concurrency_32.pt.trace.json.gz",
+  "trace_sha256": "e7848c613c3e46f94b3b92db34dca6f33d895931120da622b1c58f9681673bde",
+  "screenshots": [
+    {
+      "path": "figures/perfetto/perfetto_ui_decode.jpg",
+      "bytes": 123775,
+      "sha256": "4b655e060820074cebe4cfa1d976a6bdba8ed039aac3df20335c77af848486a6"
+    },
+    {
+      "path": "figures/perfetto/perfetto_ui_kernels.jpg",
+      "bytes": 76549,
+      "sha256": "41f04b80a35be739e36684c6dcfe90a369435298c9cda9ac083a24bc1312b2cc"
+    },
+    {
+      "path": "figures/perfetto/perfetto_ui_overview.jpg",
+      "bytes": 61031,
+      "sha256": "8ecb01f4d9c5bd446d9ac0efb2e77a0a240bdb6a26587ce9147620aa906cd082"
+    },
+    {
+      "path": "figures/perfetto/perfetto_ui_phases.jpg",
+      "bytes": 51352,
+      "sha256": "665737fda39eb6e2f055d81e6fa1b7e1d2c03016adb27b5e7c756e338b9d2399"
+    }
+  ]
+}

@@ -1,14 +1,15 @@
 # vLLM Performance Lab：从推理部署到 GPU 性能剖析
 
-> **GitHub 仓库内容**：本仓库保存实验文档、7份基准JSON、分析脚本、派生统计、4组Perfetto SQL输出及3张 SVG 导出图。`profiles/`仅提交文本统计。模型权重、原始Trace、Nsight二进制/SQLite和完整云容器日志保留在本地，不包含在Git中。重新执行Trace/SQLite分析前，需要从自己的实验采集中恢复第2节列出的原始文件；仅查看README、基准JSON和派生结果无需GPU或原始Trace。`analysis/input_manifest.json`记录本次本地复核的50个原始输入的大小与SHA256，用于核对数据来源。
+> **GitHub 仓库内容**：本仓库保存实验文档、7份基准JSON、分析脚本、派生统计、4组Perfetto SQL输出及4张 Perfetto UI 真实截图。`profiles/`仅提交文本统计。模型权重、原始Trace、Nsight二进制/SQLite和完整云容器日志保留在本地，不包含在Git中。重新执行Trace/SQLite分析前，需要从自己的实验采集中恢复第2节列出的原始文件；仅查看README、基准JSON和派生结果无需GPU或原始Trace。`analysis/input_manifest.json`记录本次本地复核的50个原始输入的大小与SHA256，用于核对数据来源。
 
-> **本地原始数据复核（2026-12-02）**：本页以原有实验 README 为基础，核对了 `benchmarks/` 的 7 份 JSON、4 份并发 GPU Trace、服务日志和 Nsight SQLite。已实际使用 **Perfetto UI v59.1** 分析并发 32，核对真实时间线和 SQL 结果，并将查询数据导出为可缩放 SVG，并使用 **Perfetto Trace Processor v59.1** 对并发 1/8/16/32 全部运行相同 SQL。新增结果与可复现入口见[第 14 节](#14-本地复核与-perfetto-分析)。这是既有采集数据的重新分析，未重新运行 GPU 压测。
+> **本地原始数据复核（2026-12-02）**：本页以原有实验 README 为基础，核对了 `benchmarks/` 的 7 份 JSON、4 份并发 GPU Trace、服务日志和 Nsight SQLite。已实际使用 **Perfetto UI v59.1** 分析并发 32，核对真实时间线和 SQL 结果，保留界面截图；另使用 **Perfetto Trace Processor v59.1** 对并发 1/8/16/32 全部运行相同 SQL。新增结果与可复现入口见[第 14 节](#14-本地复核与-perfetto-分析)。这是既有采集数据的重新分析，未重新运行 GPU 压测。
 
-![Perfetto SQL 导出：并发32 GPU执行时间线](figures/perfetto/perfetto_c32_timeline.svg)
+![Perfetto UI：并发32 GPU时间线总览](figures/perfetto/perfetto_ui_overview.jpg)
 
-[打开时间线 SVG 原图](figures/perfetto/perfetto_c32_timeline.svg) · [逐事件数据 CSV](analysis/perfetto_c32_timeline.csv)
+[查看时间线截图原图](figures/perfetto/perfetto_ui_overview.jpg)
 
-图中时间从首个 GPU 执行标记起算，单位为毫秒；上半部分展示 Prefill、混合批次与 Decode，下半部分放大 Decode 区间，条形内数字为该迭代的 Decode 批量。图形直接使用 Perfetto SQL 导出的时间戳重绘，不是界面截图。
+此图直接截取自 Perfetto UI，展示原始 `concurrency_32.pt.trace.json.gz` 的 CPU/GPU 轨道。图中事件由 Perfetto 自身渲染。第14.4节提供选中事件的放大界面和 SQL 查询界面截图。
+
 
 
 > 基于 Qwen2.5-1.5B-Instruct、vLLM 0.33.0 与单卡 NVIDIA GPU 的可复现实验记录。通过 Serving Benchmark、PyTorch Profiler、Nsight Systems 和 SQLite 时间线分析，研究 Continuous Batching、GEMV/GEMM、Chunked Prefill、KV Cache、CUDA Graph 及 CPU/GPU 协同机制。
@@ -1068,11 +1069,19 @@ UI 实际导入 `profiles/concurrency_compare/concurrency_32.pt.trace.json.gz`�
 
 Perfetto 报告的错误均为 `slice_spill_overlapping_complete_event`，并发32为86条；没有查询到其他非零 error/data_loss 类型。该提示涉及重叠完整事件的导入，不能据此保证所有层级、流关联或父子嵌套均完整；本次只对已交叉核对的 kernel 数量、时长和 GPU 标记作结论。
 
-### 14.4 Perfetto 查询结果与矢量图
+### 14.4 Perfetto UI 真实截图与观察
 
-![Perfetto SQL 导出：并发32 GPU Kernel热点](figures/perfetto/perfetto_c32_kernels.svg)
+以下图片均直接截取自 Perfetto UI v59.1；仅调整了时间线缩放、面板布局及截图范围，未重绘事件、坐标或查询结果。保留 Perfetto 标识、Trace 文件名、查询语句和查询结果供核对。
 
-[打开 Kernel SVG 原图](figures/perfetto/perfetto_c32_kernels.svg) · [完整 Kernel 符号与数据](analysis/perfetto_c32_kernels.csv)
+![Perfetto UI：选中的 GPU Decode 标记及原始详情](figures/perfetto/perfetto_ui_decode.jpg)
+
+[查看 Decode 详情截图原图](figures/perfetto/perfetto_ui_decode.jpg)
+
+截图中选中的事件为 `execute_context_0(0)_generation_32(32)`，类别 `gpu_user_annotation`，轨道 `stream 7`，SQL ID 为 `slice[26185]`，该次耗时 **5.692959 ms**。这是一个具体事件的耗时；六次满批 Decode 的平均值 **6.329867 ms** 见下面的真实 SQL 查询结果。
+
+![Perfetto UI：GPU Kernel 热点查询界面](figures/perfetto/perfetto_ui_kernels.jpg)
+
+[查看 Kernel 查询截图原图](figures/perfetto/perfetto_ui_kernels.jpg) · [完整 Kernel 符号与数据](analysis/perfetto_c32_kernels.csv)
 
 | Kernel 路径（符号简写） | 次数 | 累计 ms | 占比 |
 |---|---:|---:|---:|
@@ -1088,9 +1097,9 @@ Perfetto 报告的错误均为 `slice_spill_overlapping_complete_event`，并发
 
 并发32中，CUTLASS TensorOp GEMM 的一组 kernel 累计276.917 ms（464次），Ampere FP16 GEMM一组累计131.157 ms（280次），分别占604.735 ms kernel累计时间约45.79%和21.69%。这些是 kernel 符号识别的路径，不代表已测得 Tensor Core 使用率。
 
-![Perfetto SQL 导出：并发32 Prefill/Decode GPU标记耗时](figures/perfetto/perfetto_c32_phases.svg)
+![Perfetto UI：GPU 阶段标记查询界面](figures/perfetto/perfetto_ui_phases.jpg)
 
-[打开阶段耗时 SVG 原图](figures/perfetto/perfetto_c32_phases.svg) · [全部 GPU 标记统计](analysis/perfetto_c32_phases.csv)
+[查看阶段查询截图原图](figures/perfetto/perfetto_ui_phases.jpg) · [全部 GPU 标记统计](analysis/perfetto_c32_phases.csv)
 
 | GPU 阶段标记 | 次数 | 平均 ms |
 |---|---:|---:|
@@ -1118,7 +1127,7 @@ Perfetto 报告的错误均为 `slice_spill_overlapping_complete_event`，并发
 
 完整派生统计为 [nsight.json](analysis/nsight.json)。GEMV热点支持进一步调查访存开销，但不能替代 DRAM/Cache 硬件计数器；最大间隙的相关 CUDA API 也不能仅凭时间邻接认定为原因。
 
-脚本同时导出 `analysis/nsight_perfetto.json`：保留 GPU stream、CUDA Runtime、correlationId，以及由区间并集计算的前10个 Gap标记。这是从 SQLite 转换的 Perfetto 输入，**不是下方 SVG 的数据来源**，不包含 Nsight 原始报告中的全部 CPU调度、NVTX或调用栈信息。可通过 Perfetto 的 Open trace file 打开继续检查；原始 `.nsys-rep` 应使用 Nsight Systems。
+脚本同时导出 `analysis/nsight_perfetto.json`：保留 GPU stream、CUDA Runtime、correlationId，以及由区间并集计算的前10个 Gap标记。这是从 SQLite 转换的 Perfetto 输入，**不是本节界面截图的数据来源**，不包含 Nsight 原始报告中的全部 CPU调度、NVTX或调用栈信息。可通过 Perfetto 的 Open trace file 打开继续检查；原始 `.nsys-rep` 应使用 Nsight Systems。
 
 ### 14.6 本地复现分析
 
@@ -1136,13 +1145,7 @@ python analysis/run_perfetto.py --root . --out analysis --binary C:\tools\trace_
 
 单独在 Perfetto UI 中复查：打开原始 `.pt.trace.json.gz` → Query(SQL) → 分别执行SQL文件里的语句 → Timeline 展开 `VLLM::EngineCore 0` 的GPU stream。SQL中的 `dur` 单位为ns，原始 Chrome JSON的 `dur` 单位为µs；Nsight SQLite 的时间戳单位为ns。本次工具版本为v59.1，下载程序已按官方清单验证SHA256。
 
-新增文件：`analysis/export_perfetto_figures.py`、`analysis/analyze_lab.py`、`analysis/run_perfetto.py`、`analysis/perfetto_queries.sql`、JSON/CSV/Perfetto文本结果、原始数据SHA256清单，以及 `figures/perfetto/` 三张 SVG 导出图。原始日志、基准、Trace和模型未修改；原先位于上级目录的 README 保留。
+新增文件：`analysis/analyze_lab.py`、`analysis/run_perfetto.py`、`analysis/perfetto_queries.sql`、JSON/CSV/Perfetto文本结果、原始数据SHA256清单，以及 `figures/perfetto/` 四张 Perfetto UI 真实截图。原始日志、基准、Trace和模型未修改；原先位于上级目录的 README 保留。
 
 
-图表复现（仅使用 Python 标准库与 Perfetto Trace Processor）：
-
-```powershell
-python analysis/export_perfetto_figures.py --trace profiles/concurrency_compare/concurrency_32.pt.trace.json.gz --binary C:\tools\trace_processor_shell.exe
-```
-
-三个 SVG 保留矢量文字和图形，放大不会产生 JPEG 压缩模糊；对应 CSV 和 SQL 同时保存在 `analysis/`，用于核对数值和重新绘图。图表来自 `gpu_user_annotation` 和 `kernel` 查询结果，未改变原始采集数据。
+截图来源记录：[perfetto_ui_captures.json](analysis/perfetto_ui_captures.json)。CSV/SQL保留用于复核数据，图片本身来自浏览器对真实 Perfetto 页面的截图。
